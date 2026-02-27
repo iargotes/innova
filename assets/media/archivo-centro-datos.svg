@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Centro de datos institucional</title>
+  <desc id="desc">Imagen estilo archivo sobre infraestructura tecnologica.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f1d2b"/>
+      <stop offset="100%" stop-color="#15293d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <g fill="#1d354c" stroke="#44647f" stroke-width="2">
+    <rect x="180" y="120" width="220" height="560" rx="14"/>
+    <rect x="490" y="120" width="220" height="560" rx="14"/>
+    <rect x="800" y="120" width="220" height="560" rx="14"/>
+  </g>
+  <g fill="#7ec8ff">
+    <rect x="220" y="180" width="140" height="16" rx="8"/>
+    <rect x="530" y="180" width="140" height="16" rx="8"/>
+    <rect x="840" y="180" width="140" height="16" rx="8"/>
+    <rect x="220" y="270" width="140" height="16" rx="8"/>
+    <rect x="530" y="270" width="140" height="16" rx="8"/>
+    <rect x="840" y="270" width="140" height="16" rx="8"/>
+    <rect x="220" y="360" width="140" height="16" rx="8"/>
+    <rect x="530" y="360" width="140" height="16" rx="8"/>
+    <rect x="840" y="360" width="140" height="16" rx="8"/>
+    <rect x="220" y="450" width="140" height="16" rx="8"/>
+    <rect x="530" y="450" width="140" height="16" rx="8"/>
+    <rect x="840" y="450" width="140" height="16" rx="8"/>
+  </g>
+  <text x="120" y="740" fill="#dbe7f5" font-family="Arial, sans-serif" font-size="36">Infraestructura para operaciones criticas del sector publico</text>
+</svg>

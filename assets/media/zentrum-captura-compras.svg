@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Captura de Zentrum Compras</title>
+  <desc id="desc">Pantalla de flujo de compras con estados y aprobaciones.</desc>
+  <rect width="1600" height="900" fill="#101a25"/>
+  <rect x="0" y="0" width="1600" height="80" fill="#1b2a3a"/>
+  <rect x="30" y="22" width="240" height="36" rx="10" fill="#f2b544"/>
+  <rect x="20" y="116" width="1560" height="120" rx="16" fill="#1a2d40"/>
+  <rect x="20" y="260" width="760" height="620" rx="16" fill="#1a2d40"/>
+  <rect x="820" y="260" width="760" height="620" rx="16" fill="#1a2d40"/>
+  <rect x="56" y="300" width="680" height="66" rx="12" fill="#2f5d8a"/>
+  <rect x="56" y="390" width="680" height="66" rx="12" fill="#2f5d8a"/>
+  <rect x="56" y="480" width="680" height="66" rx="12" fill="#2f5d8a"/>
+  <rect x="56" y="570" width="680" height="66" rx="12" fill="#2f5d8a"/>
+  <rect x="860" y="316" width="680" height="24" rx="10" fill="#8cadc9"/>
+  <rect x="860" y="365" width="620" height="16" rx="8" fill="#607f9c"/>
+  <rect x="860" y="405" width="650" height="16" rx="8" fill="#607f9c"/>
+  <rect x="860" y="445" width="610" height="16" rx="8" fill="#607f9c"/>
+  <rect x="860" y="505" width="220" height="58" rx="12" fill="#f2b544"/>
+  <text x="860" y="820" fill="#88a9c6" font-family="Arial, sans-serif" font-size="28">Zentrum 360 - Compras y aprobaciones</text>
+</svg>
