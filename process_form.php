@@ -6,6 +6,7 @@ $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
 $endpointFromEnv = trim((string) getenv('ZENTRUM_LEADS_ENDPOINT'));
 $crmEndpointCandidates = array_values(array_filter(array_unique([
     $endpointFromEnv !== '' ? $endpointFromEnv : null,
+    'https://crm.innova.com.pa/index.php?route=leads_capture',
     'https://crm.myzentrum360.com/index.php?route=leads_capture',
     $scheme . '://' . $host . '/zentrumgl2/index.php?route=leads_capture',
     $scheme . '://' . $host . '/crm-mvp-myzentrum/public/index.php?route=leads_capture',
