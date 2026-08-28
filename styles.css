@@ -2490,8 +2490,9 @@ textarea::placeholder {
   gap: 14px;
   width: max-content;
   margin-top: clamp(70px, 10vw, 130px);
-  padding: 20px 0 24px;
-  transform: translateX(-3vw) rotate(-2deg);
+  padding: 20px 20px 24px max(20px, calc((100vw - var(--max-width)) / 2));
+  transform: rotate(-2deg);
+  transform-origin: left center;
 }
 
 .rrhh-fragment-rail span {
@@ -2504,8 +2505,52 @@ textarea::placeholder {
 }
 
 .rrhh-cycle {
-  padding: clamp(100px, 13vw, 180px) 0;
-  background: var(--rrhh-paper);
+  --cycle-progress: 0;
+  position: relative;
+  height: 440vh;
+  background:
+    radial-gradient(circle at 74% 46%, oklch(28% 0.13 252), transparent 27%),
+    linear-gradient(140deg, oklch(20% 0.075 252), oklch(12% 0.045 252));
+  color: var(--rrhh-paper);
+}
+
+.rrhh-cycle-sticky {
+  position: sticky;
+  top: 0;
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.rrhh-cycle-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(440px, 1.14fr);
+  gap: clamp(42px, 8vw, 130px);
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-block: clamp(96px, 11vh, 132px) clamp(48px, 7vh, 82px);
+}
+
+.rrhh-cycle-narrative {
+  position: relative;
+  z-index: 3;
+}
+
+.rrhh-cycle-intro h2 {
+  max-width: 10ch;
+  color: var(--rrhh-paper);
+  font-size: clamp(2.65rem, 5vw, 5.25rem);
+}
+
+.rrhh-cycle-intro > p:last-child {
+  max-width: 54ch;
+  margin: 26px 0 0;
+  color: oklch(88% 0.03 246 / 0.72);
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .rrhh-section-intro {
@@ -2533,44 +2578,29 @@ textarea::placeholder {
 
 .rrhh-cycle-rail {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 22px;
-  margin: clamp(70px, 10vw, 120px) 0 0;
+  min-height: 136px;
+  margin: clamp(46px, 7vh, 72px) 0 0;
   padding: 0;
   list-style: none;
 }
 
-.rrhh-cycle-rail::before {
-  content: "";
-  position: absolute;
-  top: 27px;
-  left: 8%;
-  right: 8%;
-  height: 1px;
-  background: linear-gradient(90deg, var(--rrhh-blue), var(--rrhh-green));
-}
-
 .rrhh-cycle-rail li {
-  position: relative;
-  padding-top: 78px;
-}
-
-.rrhh-cycle-rail li::before {
-  content: "";
   position: absolute;
-  top: 20px;
-  left: 0;
-  width: 15px;
-  height: 15px;
-  border: 6px solid var(--rrhh-paper);
-  border-radius: 50%;
-  background: var(--rrhh-blue);
-  box-shadow: 0 0 0 1px oklch(60% 0.205 252 / 0.28);
+  inset: 0;
+  max-width: 440px;
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.rrhh-cycle-rail li:last-child::before {
-  background: var(--rrhh-green);
+.rrhh-cycle[data-cycle-step="0"] .rrhh-cycle-rail li:nth-child(1),
+.rrhh-cycle[data-cycle-step="1"] .rrhh-cycle-rail li:nth-child(2),
+.rrhh-cycle[data-cycle-step="2"] .rrhh-cycle-rail li:nth-child(3),
+.rrhh-cycle[data-cycle-step="3"] .rrhh-cycle-rail li:nth-child(4) {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .rrhh-cycle-rail span,
@@ -2580,24 +2610,189 @@ textarea::placeholder {
 }
 
 .rrhh-cycle-rail span {
-  margin-bottom: 10px;
-  color: var(--rrhh-blue);
-  font-size: 0.72rem;
+  margin-bottom: 8px;
+  color: var(--rrhh-blue-bright);
+  font-size: 0.76rem;
   font-weight: 800;
 }
 
 .rrhh-cycle-rail strong {
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   font-family: "Sora", "Manrope", sans-serif;
-  font-size: 1.1rem;
-  line-height: 1.25;
+  font-size: clamp(1.55rem, 2.5vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
 }
 
 .rrhh-cycle-rail small {
-  max-width: 22ch;
-  color: oklch(47% 0.04 252);
-  font-size: 0.84rem;
-  line-height: 1.55;
+  max-width: 44ch;
+  color: oklch(88% 0.03 246 / 0.68);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.rrhh-cycle-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 30px;
+  color: oklch(83% 0.035 246 / 0.55);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.rrhh-cycle-progress::before {
+  content: "";
+  width: 96px;
+  height: 2px;
+  background: oklch(90% 0.025 246 / 0.16);
+}
+
+.rrhh-cycle-progress i {
+  position: absolute;
+  width: 96px;
+  height: 2px;
+  background: var(--rrhh-blue-bright);
+  box-shadow: 0 0 15px oklch(68% 0.2 252 / 0.55);
+  transform: scaleX(var(--cycle-progress));
+  transform-origin: left center;
+}
+
+.rrhh-cycle-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  transform: scale(calc(0.92 + (var(--cycle-progress) * 0.08)));
+  transition: transform 0.12s linear;
+}
+
+.rrhh-cycle-visual::before {
+  content: "";
+  position: absolute;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--rrhh-blue);
+  filter: blur(90px);
+  opacity: calc(0.26 + (var(--cycle-progress) * 0.28));
+}
+
+.rrhh-cycle-orbit {
+  position: absolute;
+  border: 1px solid oklch(90% 0.04 246 / 0.16);
+  border-radius: 50%;
+}
+
+.rrhh-cycle-orbit-outer {
+  inset: 4%;
+  transform: rotate(calc(var(--cycle-progress) * 90deg));
+}
+
+.rrhh-cycle-orbit-outer::before,
+.rrhh-cycle-orbit-inner::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--rrhh-blue-bright);
+  box-shadow: 0 0 26px var(--rrhh-blue-bright);
+}
+
+.rrhh-cycle-orbit-inner {
+  inset: 17%;
+  border-color: oklch(77% 0.13 154 / 0.2);
+  transform: rotate(calc(var(--cycle-progress) * -140deg));
+}
+
+.rrhh-cycle-orbit-inner::before {
+  top: 12%;
+  left: auto;
+  right: 8%;
+  width: 9px;
+  height: 9px;
+  background: var(--rrhh-green);
+  box-shadow: 0 0 24px var(--rrhh-green);
+}
+
+.rrhh-cycle-core {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 43%;
+  aspect-ratio: 1;
+  padding: 20px;
+  border: 1px solid oklch(92% 0.035 246 / 0.2);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 24%, oklch(51% 0.16 252 / 0.66), transparent 42%),
+    oklch(22% 0.09 252 / 0.94);
+  box-shadow:
+    0 0 0 18px oklch(54% 0.16 252 / 0.07),
+    0 34px 100px oklch(6% 0.04 252 / 0.5);
+  text-align: center;
+}
+
+.rrhh-cycle-core-number,
+.rrhh-cycle-core-label,
+.rrhh-cycle-core small {
+  display: block;
+  grid-area: 1 / 1;
+}
+
+.rrhh-cycle-core-number {
+  align-self: start;
+  color: oklch(94% 0.025 246 / 0.18);
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: clamp(4.8rem, 10vw, 9rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.1em;
+  transform: translateX(-0.05em);
+}
+
+.rrhh-cycle-core-label {
+  color: var(--rrhh-paper);
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: clamp(1.15rem, 2.2vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.rrhh-cycle-core small {
+  align-self: end;
+  color: oklch(86% 0.04 246 / 0.58);
+  font-size: 0.63rem;
+  font-weight: 700;
+}
+
+.rrhh-cycle-word {
+  position: absolute;
+  z-index: 1;
+  color: oklch(94% 0.025 246 / 0.055);
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: clamp(4rem, 8.4vw, 8.8rem);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+  white-space: nowrap;
+}
+
+.rrhh-cycle[data-cycle-step="0"] .rrhh-cycle-word-one,
+.rrhh-cycle[data-cycle-step="1"] .rrhh-cycle-word-two,
+.rrhh-cycle[data-cycle-step="2"] .rrhh-cycle-word-three,
+.rrhh-cycle[data-cycle-step="3"] .rrhh-cycle-word-four {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .rrhh-story {
@@ -3226,6 +3421,10 @@ textarea::placeholder {
     display: none;
   }
 
+  .rrhh-page .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .rrhh-hero-grid {
     grid-template-columns: 1fr;
     min-height: auto;
@@ -3262,15 +3461,6 @@ textarea::placeholder {
     max-width: 14ch;
   }
 
-  .rrhh-cycle-rail {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 50px 30px;
-  }
-
-  .rrhh-cycle-rail::before {
-    display: none;
-  }
-
   .rrhh-chapter {
     grid-template-columns: 1fr;
     min-height: auto;
@@ -3299,9 +3489,60 @@ textarea::placeholder {
   }
 }
 
+@media (max-width: 860px) {
+  .rrhh-cycle {
+    height: auto;
+  }
+
+  .rrhh-cycle-sticky,
+  .rrhh-cycle-stage {
+    position: static;
+    min-height: auto;
+  }
+
+  .rrhh-cycle-stage {
+    display: block;
+    padding-block: clamp(100px, 16vw, 140px);
+  }
+
+  .rrhh-cycle-intro h2 {
+    max-width: 12ch;
+  }
+
+  .rrhh-cycle-rail {
+    display: grid;
+    gap: 0;
+    min-height: auto;
+    margin-top: 64px;
+  }
+
+  .rrhh-cycle-rail li {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    padding: 26px 0;
+    border-bottom: 1px solid oklch(90% 0.03 246 / 0.12);
+    opacity: 1;
+    transform: none;
+  }
+
+  .rrhh-cycle-rail strong {
+    font-size: clamp(1.45rem, 5vw, 2.1rem);
+  }
+
+  .rrhh-cycle-progress,
+  .rrhh-cycle-visual {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
   .rrhh-page .container {
     width: min(var(--max-width), 100% - 40px);
+  }
+
+  .rrhh-page .footer-grid {
+    grid-template-columns: 1fr;
   }
 
   .rrhh-header .header-inner {
@@ -3377,20 +3618,8 @@ textarea::placeholder {
   }
 
   .rrhh-fragment-rail {
-    transform: translateX(-7vw) rotate(-2deg);
-  }
-
-  .rrhh-cycle-rail {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .rrhh-cycle-rail li {
-    padding: 0 0 0 44px;
-  }
-
-  .rrhh-cycle-rail li::before {
-    top: 3px;
+    padding-left: 20px;
+    transform: rotate(-2deg);
   }
 
   .rrhh-story-sequence article {
@@ -3509,5 +3738,42 @@ textarea::placeholder {
   [data-reveal] {
     opacity: 1;
     transform: none;
+  }
+
+  .rrhh-cycle {
+    height: auto;
+  }
+
+  .rrhh-cycle-sticky,
+  .rrhh-cycle-stage {
+    position: static;
+    min-height: auto;
+  }
+
+  .rrhh-cycle-stage {
+    display: block;
+    padding-block: clamp(100px, 12vw, 150px);
+  }
+
+  .rrhh-cycle-rail {
+    display: grid;
+    gap: 0;
+    min-height: auto;
+    margin-top: 64px;
+  }
+
+  .rrhh-cycle-rail li {
+    position: relative;
+    inset: auto;
+    max-width: none;
+    padding: 26px 0;
+    border-bottom: 1px solid oklch(90% 0.03 246 / 0.12);
+    opacity: 1;
+    transform: none;
+  }
+
+  .rrhh-cycle-progress,
+  .rrhh-cycle-visual {
+    display: none;
   }
 }

@@ -8,7 +8,7 @@
       name="description"
       content="Centralice expedientes, acciones de personal, asistencia y Planilla. Zentrum Recursos Humanos conecta la información de su equipo desde el primer día."
     />
-    <link rel="stylesheet" href="styles.css?v=20260828-rrhh-1" />
+    <link rel="stylesheet" href="styles.css?v=20260828-rrhh-2" />
     <link rel="icon" href="assets/media/arbol_logo_innovation_lab.png" type="image/png" />
   </head>
   <body class="rrhh-page">
@@ -107,22 +107,46 @@
         </div>
       </section>
 
-      <section id="ciclo" class="rrhh-cycle">
-        <div class="container">
-          <div class="rrhh-section-intro" data-reveal>
-            <p class="rrhh-kicker">Una sola historia</p>
-            <h2>De la primera información al pago, sin perder el contexto.</h2>
-            <p>
-              Cada novedad cambia la realidad del equipo. Zentrum mantiene ese
-              cambio conectado con lo que ocurrió antes y con lo que debe pasar después.
-            </p>
+      <section id="ciclo" class="rrhh-cycle" data-cycle-step="0">
+        <div class="rrhh-cycle-sticky">
+          <div class="container rrhh-cycle-stage">
+            <div class="rrhh-cycle-narrative">
+              <div class="rrhh-cycle-intro">
+                <p class="rrhh-kicker">Una sola historia</p>
+                <h2>Un ciclo que avanza sin perder el contexto.</h2>
+                <p>
+                  Cada novedad cambia la realidad del equipo. Zentrum la conecta
+                  con lo que ocurrió antes y con lo que debe pasar después.
+                </p>
+              </div>
+
+              <ol class="rrhh-cycle-rail" aria-label="Ciclo de Recursos Humanos">
+                <li><span>01</span><strong>Expediente y posición</strong><small>La historia comienza con una base completa y siempre disponible.</small></li>
+                <li><span>02</span><strong>Acción de personal</strong><small>Cada movimiento queda dentro de la historia del colaborador.</small></li>
+                <li><span>03</span><strong>Asistencia</strong><small>La jornada se convierte en información útil mientras ocurre.</small></li>
+                <li><span>04</span><strong>Planilla</strong><small>El proceso continúa con información conectada y respaldada.</small></li>
+              </ol>
+
+              <div class="rrhh-cycle-progress" aria-hidden="true">
+                <i></i>
+                <span>Desplázate para recorrer el ciclo</span>
+              </div>
+            </div>
+
+            <div class="rrhh-cycle-visual" aria-hidden="true">
+              <div class="rrhh-cycle-word rrhh-cycle-word-one">Historia</div>
+              <div class="rrhh-cycle-word rrhh-cycle-word-two">Movimiento</div>
+              <div class="rrhh-cycle-word rrhh-cycle-word-three">Jornada</div>
+              <div class="rrhh-cycle-word rrhh-cycle-word-four">Continuidad</div>
+              <div class="rrhh-cycle-orbit rrhh-cycle-orbit-outer"></div>
+              <div class="rrhh-cycle-orbit rrhh-cycle-orbit-inner"></div>
+              <div class="rrhh-cycle-core">
+                <span class="rrhh-cycle-core-number">01</span>
+                <strong class="rrhh-cycle-core-label">Expediente</strong>
+                <small>Todo sigue conectado</small>
+              </div>
+            </div>
           </div>
-          <ol class="rrhh-cycle-rail" aria-label="Ciclo de Recursos Humanos">
-            <li data-reveal><span>01</span><strong>Expediente y posición</strong><small>La base de cada colaborador.</small></li>
-            <li data-reveal><span>02</span><strong>Acción de personal</strong><small>El movimiento queda dentro de su historia.</small></li>
-            <li data-reveal><span>03</span><strong>Asistencia</strong><small>La jornada se vuelve información útil.</small></li>
-            <li data-reveal><span>04</span><strong>Planilla</strong><small>El proceso continúa con información respaldada.</small></li>
-          </ol>
         </div>
       </section>
 
@@ -392,6 +416,49 @@
           { threshold: 0.12 }
         );
         items.forEach((item) => observer.observe(item));
+      })();
+
+      (() => {
+        const story = document.querySelector(".rrhh-cycle");
+        if (!story || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const number = story.querySelector(".rrhh-cycle-core-number");
+        const label = story.querySelector(".rrhh-cycle-core-label");
+        const chapters = [
+          ["01", "Expediente"],
+          ["02", "Acciones"],
+          ["03", "Asistencia"],
+          ["04", "Planilla"]
+        ];
+        let frame = 0;
+
+        const updateCycle = () => {
+          frame = 0;
+          if (window.innerWidth <= 860) {
+            story.style.removeProperty("--cycle-progress");
+            return;
+          }
+
+          const rect = story.getBoundingClientRect();
+          const distance = Math.max(1, rect.height - window.innerHeight);
+          const progress = Math.min(1, Math.max(0, -rect.top / distance));
+          const step = Math.min(3, Math.floor(progress * 4));
+          story.style.setProperty("--cycle-progress", progress.toFixed(3));
+
+          if (story.dataset.cycleStep !== String(step)) {
+            story.dataset.cycleStep = String(step);
+            number.textContent = chapters[step][0];
+            label.textContent = chapters[step][1];
+          }
+        };
+
+        const requestCycleUpdate = () => {
+          if (!frame) frame = requestAnimationFrame(updateCycle);
+        };
+
+        updateCycle();
+        addEventListener("scroll", requestCycleUpdate, { passive: true });
+        addEventListener("resize", requestCycleUpdate);
       })();
     </script>
   </body>
