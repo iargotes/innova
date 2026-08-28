@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-28T15:00:00-05:00",
+  "title": "Design System: Innovation Labs / Zentrum",
+  "extensions": {
+    "colorMeta": {
+      "pulse-blue": { "role": "primary", "displayName": "Azul Pulso", "canonical": "#0078F0", "tonalRamp": ["oklch(22% 0.10 252)", "oklch(32% 0.14 252)", "oklch(42% 0.18 252)", "oklch(52% 0.21 252)", "oklch(62% 0.20 252)", "oklch(72% 0.15 252)", "oklch(84% 0.08 252)", "oklch(95% 0.025 252)"] },
+      "deep-operation": { "role": "primary", "displayName": "Operación Profunda", "canonical": "#0B2A4F", "tonalRamp": ["oklch(18% 0.045 252)", "oklch(26% 0.065 252)", "oklch(36% 0.08 252)", "oklch(48% 0.075 252)", "oklch(60% 0.06 252)", "oklch(72% 0.045 252)", "oklch(84% 0.025 252)", "oklch(95% 0.008 252)"] },
+      "ink-blue": { "role": "neutral", "displayName": "Tinta Azul", "canonical": "#0B1F3A", "tonalRamp": ["oklch(16% 0.035 252)", "oklch(26% 0.04 252)", "oklch(38% 0.035 252)", "oklch(50% 0.03 252)", "oklch(62% 0.024 252)", "oklch(74% 0.018 252)", "oklch(86% 0.012 252)", "oklch(96% 0.005 252)"] },
+      "clear-sky": { "role": "neutral", "displayName": "Cielo Claro", "canonical": "#DCEBFF", "tonalRamp": ["oklch(20% 0.04 252)", "oklch(32% 0.055 252)", "oklch(44% 0.065 252)", "oklch(56% 0.07 252)", "oklch(68% 0.065 252)", "oklch(78% 0.052 252)", "oklch(88% 0.034 252)", "oklch(96% 0.012 252)"] },
+      "mist-surface": { "role": "neutral", "displayName": "Superficie Niebla", "canonical": "#F3F9FF", "tonalRamp": ["oklch(20% 0.018 252)", "oklch(32% 0.022 252)", "oklch(44% 0.025 252)", "oklch(56% 0.024 252)", "oklch(68% 0.021 252)", "oklch(80% 0.017 252)", "oklch(90% 0.011 252)", "oklch(98% 0.004 252)"] },
+      "warm-white": { "role": "neutral", "displayName": "Blanco Cálido", "canonical": "#FCFDFF", "tonalRamp": ["oklch(18% 0.006 252)", "oklch(30% 0.006 252)", "oklch(42% 0.006 252)", "oklch(54% 0.006 252)", "oklch(66% 0.006 252)", "oklch(78% 0.005 252)", "oklch(90% 0.004 252)", "oklch(99% 0.002 252)"] },
+      "white-surface": { "role": "neutral", "displayName": "Blanco de Superficie", "canonical": "#FFFFFF", "tonalRamp": ["oklch(18% 0 0)", "oklch(30% 0 0)", "oklch(42% 0 0)", "oklch(54% 0 0)", "oklch(66% 0 0)", "oklch(78% 0 0)", "oklch(90% 0 0)", "oklch(100% 0 0)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Promesa principal del hero y momentos de venta dominantes." },
+      "headline": { "displayName": "Headline", "purpose": "Apertura de capítulos narrativos." },
+      "title": { "displayName": "Title", "purpose": "Capacidades, resultados y evidencia." },
+      "body": { "displayName": "Body", "purpose": "Explicación comercial breve y legible." },
+      "label": { "displayName": "Label", "purpose": "Contexto corto y navegación narrativa." }
+    },
+    "shadows": [
+      { "name": "ambient-soft", "value": "0 20px 44px rgba(19, 52, 86, 0.08)", "purpose": "Imágenes y superficies secundarias." },
+      { "name": "evidence", "value": "0 30px 80px rgba(19, 52, 86, 0.16)", "purpose": "Capturas protagonistas del producto." },
+      { "name": "action", "value": "0 22px 48px rgba(0, 120, 240, 0.26)", "purpose": "Acciones principales sobre fondos claros." }
+    ],
+    "motion": [
+      { "name": "ease-out-quart", "value": "cubic-bezier(0.25, 1, 0.5, 1)", "purpose": "Revelados y cambios de estado breves." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "640px" },
+      { "name": "tablet", "value": "900px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción comercial principal.",
+      "html": "<button class=\"ds-btn-primary\">Solicitar una demostración</button>",
+      "css": ".ds-btn-primary{background:#0078f0;color:#fff;padding:15px 28px;border:0;border-radius:999px;font:600 15px Manrope,sans-serif;box-shadow:0 22px 48px rgba(0,120,240,.26);transition:transform .2s cubic-bezier(.25,1,.5,1),background .2s}.ds-btn-primary:hover{background:#005fcc;transform:translateY(-1px)}.ds-btn-primary:focus-visible{outline:2px solid #0078f0;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción secundaria con menor énfasis.",
+      "html": "<button class=\"ds-btn-secondary\">Ver cómo funciona</button>",
+      "css": ".ds-btn-secondary{background:#fff;color:#0b2a4f;padding:15px 28px;border:1px solid rgba(0,120,240,.16);border-radius:999px;font:600 15px Manrope,sans-serif;transition:transform .2s cubic-bezier(.25,1,.5,1),border-color .2s}.ds-btn-secondary:hover{transform:translateY(-1px);border-color:rgba(0,120,240,.34)}.ds-btn-secondary:focus-visible{outline:2px solid #0078f0;outline-offset:3px}"
+    },
+    {
+      "name": "Insight Chip",
+      "kind": "chip",
+      "refersTo": "insight-chip",
+      "description": "Contexto narrativo breve, no interactivo.",
+      "html": "<span class=\"ds-chip\">El ciclo conectado</span>",
+      "css": ".ds-chip{display:inline-flex;padding:10px 14px;border:1px solid rgba(0,120,240,.14);border-radius:999px;background:#dcebff;color:#0b2a4f;font:700 12px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase}"
+    },
+    {
+      "name": "Evidence Frame",
+      "kind": "card",
+      "description": "Marco elevado para una captura real del producto.",
+      "html": "<figure class=\"ds-evidence\"><div class=\"ds-evidence-screen\">Vista real de Zentrum</div><figcaption>Información operativa cuando se necesita.</figcaption></figure>",
+      "css": ".ds-evidence{margin:0;padding:10px;border:1px solid rgba(0,96,194,.12);border-radius:28px;background:#fcfdff;box-shadow:0 30px 80px rgba(19,52,86,.16);font:500 14px Manrope,sans-serif;color:#435a78}.ds-evidence-screen{min-height:180px;display:grid;place-items:center;border-radius:20px;background:#f3f9ff;color:#0b2a4f}.ds-evidence figcaption{padding:14px 8px 6px}"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "description": "Navegación clara con una acción comercial visible.",
+      "html": "<nav class=\"ds-nav\"><strong>Zentrum</strong><a href=\"#\">Recursos Humanos</a><a class=\"ds-nav-cta\" href=\"#\">Solicitar demo</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:18px;padding:14px 18px;background:rgba(255,255,255,.96);border:1px solid rgba(0,96,194,.12);border-radius:20px;font:600 14px Manrope,sans-serif;color:#435a78}.ds-nav strong{font:700 18px Sora,sans-serif;color:#0b1f3a;margin-right:auto}.ds-nav a{padding:8px 10px;border-radius:999px}.ds-nav a:hover{background:rgba(0,120,240,.06);color:#0b2a4f}.ds-nav a:focus-visible{outline:2px solid #0078f0;outline-offset:2px}.ds-nav .ds-nav-cta{background:#0078f0;color:#fff;padding-inline:16px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El pulso conectado",
+    "overview": "Zentrum debe sentirse como una operación viva que finalmente puede verse completa. La dirección visual combina la claridad de un centro de control durante una jornada de trabajo con la calidez de una plataforma diseñada alrededor de personas.",
+    "keyCharacteristics": ["Narrativa basada en el ciclo conectado del colaborador.", "Azul luminoso sobre neutrales fríos ligeramente teñidos.", "Tipografía amplia, directa y con contraste de escala.", "Evidencia de producto integrada dentro de la historia.", "Movimiento ambiental breve, nunca decorativo ni obligatorio."],
+    "rules": [
+      { "name": "The Pulse Rule", "body": "Azul Pulso identifica una acción, conexión o evidencia importante. No se distribuye como decoración sin función.", "section": "colors" },
+      { "name": "The One Sentence Rule", "body": "Cada viewport dominante abre con una idea completa, no con un título y un subtítulo que repiten lo mismo.", "section": "typography" },
+      { "name": "The Evidence Lifts Rule", "body": "La sombra más intensa pertenece a pruebas reales del producto o acciones principales, nunca a bloques de texto ordinarios.", "section": "elevation" }
+    ],
+    "dos": ["Do abrir cada capítulo con un dolor o resultado reconocible.", "Do usar capturas reales y anonimizadas como evidencia, con contexto preciso.", "Do respetar prefers-reduced-motion y conservar toda la historia sin animación."],
+    "donts": ["Don't convertir la página en un manual técnico.", "Don't usar lenguaje de vigilancia o castigo.", "Don't publicar estadísticas o compatibilidades no comprobadas.", "Don't usar la palabra empleado en el copy comercial."]
+  }
+}

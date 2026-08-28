@@ -2112,3 +2112,1402 @@ textarea::placeholder {
     font-size: 0.85rem;
   }
 }
+
+/* Zentrum Recursos Humanos */
+
+.rrhh-page {
+  --rrhh-ink: oklch(25% 0.055 252);
+  --rrhh-deep: oklch(22% 0.075 252);
+  --rrhh-blue: oklch(60% 0.205 252);
+  --rrhh-blue-bright: oklch(72% 0.15 246);
+  --rrhh-sky: oklch(94% 0.035 246);
+  --rrhh-mist: oklch(98% 0.012 246);
+  --rrhh-paper: oklch(99% 0.004 252);
+  --rrhh-green: oklch(73% 0.16 154);
+  --rrhh-amber: oklch(79% 0.16 78);
+  background: var(--rrhh-paper);
+  color: var(--rrhh-ink);
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--rrhh-paper);
+  color: var(--rrhh-deep);
+  transform: translateY(-160%);
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.rrhh-header {
+  background: color-mix(in oklch, var(--rrhh-paper) 93%, transparent);
+}
+
+.rrhh-kicker {
+  margin: 0 0 18px;
+  color: var(--rrhh-blue);
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.rrhh-kicker-dark {
+  color: var(--rrhh-deep);
+}
+
+.rrhh-kicker-light {
+  color: var(--rrhh-blue-bright);
+}
+
+.rrhh-page h1,
+.rrhh-page h2,
+.rrhh-page h3 {
+  text-wrap: balance;
+}
+
+.rrhh-page h2 {
+  margin: 0;
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: clamp(2.45rem, 5.2vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.rrhh-page p {
+  text-wrap: pretty;
+}
+
+.rrhh-hero {
+  position: relative;
+  min-height: 760px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 15% 0%, oklch(66% 0.19 250 / 0.55), transparent 34%),
+    radial-gradient(circle at 92% 84%, oklch(56% 0.15 237 / 0.28), transparent 34%),
+    linear-gradient(138deg, oklch(22% 0.075 252), oklch(29% 0.105 252) 58%, oklch(25% 0.08 246));
+  color: var(--rrhh-paper);
+}
+
+.rrhh-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(oklch(90% 0.02 246 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(90% 0.02 246 / 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(90deg, transparent, black 52%, black);
+}
+
+.rrhh-hero-orbit {
+  position: absolute;
+  border: 1px solid oklch(82% 0.08 246 / 0.16);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.rrhh-orbit-one {
+  width: 720px;
+  height: 720px;
+  right: -310px;
+  top: -290px;
+}
+
+.rrhh-orbit-two {
+  width: 410px;
+  height: 410px;
+  right: 14%;
+  bottom: -300px;
+}
+
+.rrhh-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(480px, 0.9fr);
+  gap: clamp(44px, 7vw, 100px);
+  align-items: center;
+  min-height: 760px;
+  padding-block: clamp(76px, 10vw, 132px);
+}
+
+.rrhh-hero-copy {
+  max-width: 650px;
+}
+
+.rrhh-hero-copy .rrhh-kicker {
+  color: oklch(88% 0.08 246);
+}
+
+.rrhh-hero-copy h1 {
+  max-width: 10ch;
+  margin: 0 0 26px;
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: clamp(3.8rem, 6.9vw, 7.4rem);
+  font-weight: 700;
+  line-height: 0.91;
+  letter-spacing: -0.075em;
+}
+
+.rrhh-hero-lead {
+  max-width: 590px;
+  margin: 0;
+  color: oklch(92% 0.025 246 / 0.88);
+  font-size: clamp(1.08rem, 1.8vw, 1.38rem);
+  line-height: 1.6;
+}
+
+.rrhh-hero-actions {
+  margin-top: 34px;
+}
+
+.rrhh-btn-light {
+  background: var(--rrhh-paper);
+  color: var(--rrhh-deep);
+  box-shadow: 0 24px 58px oklch(8% 0.04 252 / 0.32);
+}
+
+.rrhh-btn-light:hover {
+  background: var(--rrhh-sky);
+  color: var(--rrhh-deep);
+}
+
+.rrhh-btn-ghost {
+  border-color: oklch(90% 0.025 246 / 0.28);
+  background: transparent;
+  color: var(--rrhh-paper);
+}
+
+.rrhh-btn-ghost:hover {
+  border-color: oklch(94% 0.02 246 / 0.62);
+  background: oklch(90% 0.02 246 / 0.08);
+  transform: translateY(-1px);
+}
+
+.rrhh-hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 38px 0 0;
+  padding: 0;
+  list-style: none;
+  color: oklch(87% 0.03 246 / 0.74);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.rrhh-hero-proof li {
+  position: relative;
+}
+
+.rrhh-hero-proof li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -14px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--rrhh-blue-bright);
+}
+
+.rrhh-live-stage {
+  position: relative;
+  padding: 28px;
+  border: 1px solid oklch(88% 0.04 246 / 0.16);
+  border-radius: 30px;
+  background: oklch(25% 0.075 252 / 0.94);
+  box-shadow: 0 44px 100px oklch(9% 0.04 252 / 0.38);
+}
+
+.rrhh-live-stage::before {
+  content: "";
+  position: absolute;
+  inset: -18px 14% auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rrhh-blue-bright), transparent);
+  box-shadow: 0 0 28px var(--rrhh-blue-bright);
+}
+
+.rrhh-stage-topline,
+.rrhh-stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: oklch(84% 0.035 246 / 0.72);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.rrhh-live-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rrhh-live-label i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rrhh-green);
+  box-shadow: 0 0 0 6px oklch(73% 0.16 154 / 0.1), 0 0 22px oklch(73% 0.16 154 / 0.45);
+  animation: rrhhPulse 2.4s ease-in-out infinite;
+}
+
+.rrhh-stage-focus {
+  padding: 56px 0 34px;
+}
+
+.rrhh-stage-focus p {
+  margin: 0 0 5px;
+  color: oklch(78% 0.05 246 / 0.66);
+  font-size: 0.86rem;
+}
+
+.rrhh-stage-focus strong {
+  display: block;
+  max-width: 9ch;
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: clamp(2.25rem, 4vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.rrhh-signal-stack {
+  display: grid;
+  gap: 10px;
+}
+
+.rrhh-signal {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  min-height: 72px;
+  padding: 13px 16px;
+  border: 1px solid oklch(88% 0.035 246 / 0.1);
+  border-radius: 16px;
+  background: oklch(31% 0.075 252);
+}
+
+.rrhh-signal-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: oklch(71% 0.15 246 / 0.14);
+  color: var(--rrhh-blue-bright);
+  font-size: 1.1rem;
+}
+
+.rrhh-signal small,
+.rrhh-signal strong {
+  display: block;
+}
+
+.rrhh-signal small {
+  color: oklch(80% 0.035 246 / 0.64);
+  font-size: 0.68rem;
+  line-height: 1.2;
+}
+
+.rrhh-signal strong {
+  color: var(--rrhh-paper);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.rrhh-signal b {
+  color: oklch(84% 0.05 246 / 0.78);
+  font-size: 0.7rem;
+}
+
+.rrhh-stage-footer {
+  justify-content: center;
+  margin-top: 26px;
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+.rrhh-stage-footer i {
+  width: 16px;
+  height: 1px;
+  background: var(--rrhh-blue-bright);
+}
+
+.rrhh-friction {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(92px, 12vw, 160px) 0 0;
+  background: oklch(91% 0.13 83);
+  color: var(--rrhh-deep);
+}
+
+.rrhh-friction-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.75fr;
+  gap: clamp(52px, 9vw, 140px);
+  align-items: end;
+}
+
+.rrhh-friction h2 {
+  max-width: 11ch;
+}
+
+.rrhh-friction-copy {
+  max-width: 590px;
+  padding-bottom: 12px;
+}
+
+.rrhh-friction-copy p {
+  margin: 0 0 30px;
+  font-size: 1.12rem;
+  line-height: 1.75;
+}
+
+.rrhh-friction-copy strong {
+  display: block;
+  max-width: 30ch;
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: 1.55rem;
+  line-height: 1.3;
+}
+
+.rrhh-fragment-rail {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  margin-top: clamp(70px, 10vw, 130px);
+  padding: 20px 0 24px;
+  transform: translateX(-3vw) rotate(-2deg);
+}
+
+.rrhh-fragment-rail span {
+  padding: 13px 22px;
+  border: 1px solid oklch(28% 0.06 252 / 0.22);
+  border-radius: 999px;
+  background: oklch(96% 0.07 83 / 0.56);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.rrhh-cycle {
+  padding: clamp(100px, 13vw, 180px) 0;
+  background: var(--rrhh-paper);
+}
+
+.rrhh-section-intro {
+  max-width: 760px;
+}
+
+.rrhh-section-intro h2 {
+  max-width: 13ch;
+}
+
+.rrhh-section-intro > p:last-child {
+  max-width: 62ch;
+  margin: 30px 0 0;
+  color: oklch(42% 0.045 252);
+  font-size: 1.1rem;
+}
+
+.rrhh-section-intro-wide {
+  max-width: 980px;
+}
+
+.rrhh-section-intro-wide h2 {
+  max-width: 15ch;
+}
+
+.rrhh-cycle-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin: clamp(70px, 10vw, 120px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rrhh-cycle-rail::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rrhh-blue), var(--rrhh-green));
+}
+
+.rrhh-cycle-rail li {
+  position: relative;
+  padding-top: 78px;
+}
+
+.rrhh-cycle-rail li::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 15px;
+  height: 15px;
+  border: 6px solid var(--rrhh-paper);
+  border-radius: 50%;
+  background: var(--rrhh-blue);
+  box-shadow: 0 0 0 1px oklch(60% 0.205 252 / 0.28);
+}
+
+.rrhh-cycle-rail li:last-child::before {
+  background: var(--rrhh-green);
+}
+
+.rrhh-cycle-rail span,
+.rrhh-cycle-rail strong,
+.rrhh-cycle-rail small {
+  display: block;
+}
+
+.rrhh-cycle-rail span {
+  margin-bottom: 10px;
+  color: var(--rrhh-blue);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.rrhh-cycle-rail strong {
+  margin-bottom: 8px;
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+
+.rrhh-cycle-rail small {
+  max-width: 22ch;
+  color: oklch(47% 0.04 252);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.rrhh-story {
+  padding: clamp(100px, 13vw, 180px) 0;
+  background: var(--rrhh-sky);
+}
+
+.rrhh-story-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(60px, 10vw, 150px);
+  align-items: start;
+}
+
+.rrhh-story-copy {
+  position: sticky;
+  top: 130px;
+}
+
+.rrhh-story-copy h2 {
+  max-width: 10ch;
+}
+
+.rrhh-story-sequence {
+  display: grid;
+}
+
+.rrhh-story-sequence article {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 24px;
+  padding: 36px 0;
+  border-bottom: 1px solid oklch(52% 0.08 246 / 0.18);
+}
+
+.rrhh-story-sequence article:first-child {
+  padding-top: 0;
+}
+
+.rrhh-story-sequence article > span {
+  color: var(--rrhh-blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.rrhh-story-sequence h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+}
+
+.rrhh-story-sequence p {
+  max-width: 50ch;
+  margin: 0;
+  color: oklch(42% 0.045 252);
+}
+
+.rrhh-capabilities {
+  padding: clamp(110px, 14vw, 190px) 0 0;
+  overflow: hidden;
+  background: var(--rrhh-paper);
+}
+
+.rrhh-chapter {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 8vw, 120px);
+  align-items: center;
+  min-height: 720px;
+  padding-block: clamp(100px, 13vw, 170px);
+}
+
+.rrhh-chapter-copy {
+  max-width: 570px;
+}
+
+.rrhh-chapter-number {
+  display: inline-block;
+  margin-bottom: 48px;
+  color: oklch(58% 0.14 252 / 0.42);
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.08em;
+}
+
+.rrhh-chapter h3 {
+  margin: 0 0 25px;
+  font-size: clamp(2.45rem, 4.8vw, 4.7rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.rrhh-chapter-copy > p:not(.rrhh-kicker):not(.rrhh-emphasis):not(.rrhh-attendance-note) {
+  max-width: 54ch;
+  margin: 0;
+  color: oklch(43% 0.042 252);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.rrhh-benefit-list {
+  display: grid;
+  gap: 0;
+  margin: 34px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rrhh-benefit-list li {
+  position: relative;
+  padding: 14px 0 14px 30px;
+  border-bottom: 1px solid oklch(58% 0.08 246 / 0.12);
+  font-weight: 700;
+}
+
+.rrhh-benefit-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--rrhh-blue);
+}
+
+.rrhh-product-frame {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid oklch(58% 0.1 246 / 0.16);
+  border-radius: 28px;
+  background: var(--rrhh-paper);
+  box-shadow: 0 34px 90px oklch(25% 0.055 252 / 0.17);
+  transform: rotate(1.2deg);
+}
+
+.rrhh-product-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.rrhh-product-frame figcaption {
+  padding: 15px 10px 8px;
+  color: oklch(43% 0.042 252);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.rrhh-chapter-actions {
+  position: relative;
+}
+
+.rrhh-action-visual {
+  position: relative;
+  min-height: 570px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--rrhh-paper) 0 24%, transparent 24.5%),
+    radial-gradient(circle, transparent 0 43%, oklch(60% 0.15 246 / 0.13) 43.2% 43.6%, transparent 44%),
+    radial-gradient(circle, oklch(93% 0.045 246), oklch(97% 0.016 246) 68%, transparent 69%);
+}
+
+.rrhh-action-node {
+  position: absolute;
+  display: grid;
+  gap: 4px;
+  padding: 14px 18px;
+  border: 1px solid oklch(58% 0.1 246 / 0.15);
+  border-radius: 16px;
+  background: var(--rrhh-paper);
+  box-shadow: 0 16px 38px oklch(25% 0.055 252 / 0.1);
+}
+
+.rrhh-action-node small {
+  color: var(--rrhh-blue);
+  font-weight: 800;
+}
+
+.rrhh-action-node b,
+.rrhh-action-node strong {
+  font-size: 0.84rem;
+}
+
+.rrhh-action-node-main {
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: 190px;
+  height: 190px;
+  place-content: center;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  background: var(--rrhh-deep);
+  color: var(--rrhh-paper);
+}
+
+.rrhh-action-node-main span {
+  color: var(--rrhh-blue-bright);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.rrhh-action-node-one {
+  top: 7%;
+  left: 12%;
+}
+
+.rrhh-action-node-two {
+  top: 18%;
+  right: 2%;
+}
+
+.rrhh-action-node-three {
+  right: 3%;
+  bottom: 14%;
+}
+
+.rrhh-action-node-four {
+  left: 6%;
+  bottom: 10%;
+}
+
+.rrhh-emphasis {
+  margin: 32px 0 0;
+  padding-top: 26px;
+  border-top: 1px solid oklch(58% 0.1 246 / 0.16);
+  color: var(--rrhh-deep);
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.rrhh-chapter-attendance {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-inline: max(56px, calc((100vw - var(--max-width)) / 2));
+  background:
+    radial-gradient(circle at 90% 0%, oklch(55% 0.16 246 / 0.2), transparent 32%),
+    var(--rrhh-deep);
+  color: var(--rrhh-paper);
+}
+
+.rrhh-chapter-attendance .rrhh-chapter-number {
+  color: oklch(82% 0.1 246 / 0.22);
+}
+
+.rrhh-chapter-attendance .rrhh-chapter-copy > p:not(.rrhh-kicker):not(.rrhh-attendance-note) {
+  color: oklch(91% 0.025 246 / 0.78);
+}
+
+.rrhh-clock-flow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.rrhh-clock-flow span {
+  padding: 10px 14px;
+  border: 1px solid oklch(88% 0.04 246 / 0.18);
+  border-radius: 999px;
+  color: var(--rrhh-paper);
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.rrhh-clock-flow i {
+  color: var(--rrhh-blue-bright);
+  font-style: normal;
+}
+
+.rrhh-attendance-note {
+  max-width: 54ch;
+  margin: 24px 0 0;
+  color: oklch(83% 0.035 246 / 0.65);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.rrhh-product-frame-dark {
+  border-color: oklch(90% 0.02 246 / 0.12);
+  background: oklch(27% 0.065 252);
+  box-shadow: 0 38px 100px oklch(8% 0.04 252 / 0.38);
+  transform: rotate(-1.2deg);
+}
+
+.rrhh-product-frame-dark figcaption {
+  color: oklch(88% 0.03 246 / 0.72);
+}
+
+.rrhh-payroll-visual {
+  min-height: 550px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 50%, oklch(78% 0.13 154 / 0.18), transparent 48%),
+    linear-gradient(135deg, oklch(96% 0.025 154), var(--rrhh-paper));
+  border-radius: 42% 58% 54% 46% / 54% 38% 62% 46%;
+}
+
+.rrhh-payroll-sheet {
+  width: min(430px, 82%);
+  padding: 30px;
+  border: 1px solid oklch(55% 0.09 154 / 0.18);
+  border-radius: 22px;
+  background: var(--rrhh-paper);
+  box-shadow: 0 30px 80px oklch(28% 0.06 154 / 0.14);
+}
+
+.rrhh-payroll-head,
+.rrhh-payroll-row,
+.rrhh-payroll-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rrhh-payroll-head {
+  padding-bottom: 26px;
+  border-bottom: 1px solid oklch(55% 0.06 154 / 0.14);
+}
+
+.rrhh-payroll-head span {
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.rrhh-payroll-head b,
+.rrhh-payroll-row b {
+  color: oklch(48% 0.13 154);
+  font-size: 0.68rem;
+}
+
+.rrhh-payroll-row {
+  padding: 18px 0;
+  border-bottom: 1px solid oklch(55% 0.06 154 / 0.1);
+  color: oklch(42% 0.04 252);
+  font-size: 0.78rem;
+}
+
+.rrhh-payroll-row i {
+  flex: 1;
+  height: 1px;
+  background: oklch(55% 0.06 154 / 0.14);
+}
+
+.rrhh-payroll-total {
+  align-items: end;
+  padding-top: 30px;
+}
+
+.rrhh-payroll-total span,
+.rrhh-payroll-total strong {
+  display: block;
+}
+
+.rrhh-payroll-total span {
+  color: oklch(48% 0.04 252);
+  font-size: 0.72rem;
+}
+
+.rrhh-payroll-total strong {
+  max-width: 9ch;
+  color: var(--rrhh-deep);
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.rrhh-evidence {
+  padding: clamp(100px, 13vw, 180px) 0;
+  background: var(--rrhh-sky);
+  overflow: hidden;
+}
+
+.rrhh-evidence-stage {
+  position: relative;
+  min-height: 780px;
+  margin-top: 82px;
+}
+
+.rrhh-evidence-figure {
+  position: absolute;
+  width: min(760px, 72%);
+  margin: 0;
+  padding: 9px;
+  border: 1px solid oklch(56% 0.1 246 / 0.15);
+  border-radius: 24px;
+  background: var(--rrhh-paper);
+  box-shadow: 0 32px 82px oklch(25% 0.055 252 / 0.18);
+}
+
+.rrhh-evidence-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 17px;
+  object-fit: cover;
+}
+
+.rrhh-evidence-figure figcaption {
+  padding: 12px 8px 4px;
+  color: var(--rrhh-blue);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.rrhh-evidence-vacations {
+  top: 0;
+  left: 0;
+  transform: rotate(-2.5deg);
+}
+
+.rrhh-evidence-overtime {
+  right: 0;
+  bottom: 0;
+  transform: rotate(2.5deg);
+}
+
+.rrhh-evidence-quote {
+  position: absolute;
+  z-index: 3;
+  right: 8%;
+  top: 38%;
+  max-width: 18ch;
+  margin: 0;
+  padding: 26px;
+  border-radius: 22px;
+  background: var(--rrhh-deep);
+  color: var(--rrhh-paper);
+  box-shadow: 0 25px 60px oklch(18% 0.05 252 / 0.24);
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: clamp(1.3rem, 2.3vw, 2rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.rrhh-self-service {
+  padding: clamp(100px, 13vw, 180px) 0;
+  background:
+    radial-gradient(circle at 0% 100%, oklch(58% 0.18 252 / 0.24), transparent 34%),
+    linear-gradient(135deg, oklch(24% 0.08 252), oklch(31% 0.11 252));
+  color: var(--rrhh-paper);
+}
+
+.rrhh-self-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.75fr;
+  gap: clamp(60px, 10vw, 150px);
+  align-items: start;
+}
+
+.rrhh-self-grid h2 {
+  max-width: 12ch;
+}
+
+.rrhh-self-points > p {
+  margin: 0 0 38px;
+  color: oklch(90% 0.03 246 / 0.76);
+}
+
+.rrhh-self-points ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rrhh-self-points li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid oklch(88% 0.04 246 / 0.12);
+  font-weight: 700;
+}
+
+.rrhh-self-points li span {
+  color: var(--rrhh-blue-bright);
+  font-size: 0.7rem;
+}
+
+.rrhh-faq {
+  padding: clamp(100px, 13vw, 180px) 0;
+  background: var(--rrhh-paper);
+}
+
+.rrhh-faq-grid {
+  display: grid;
+  grid-template-columns: 0.75fr 1.1fr;
+  gap: clamp(60px, 10vw, 150px);
+  align-items: start;
+}
+
+.rrhh-faq-intro {
+  position: sticky;
+  top: 130px;
+}
+
+.rrhh-faq-intro h2 {
+  max-width: 9ch;
+}
+
+.rrhh-faq-intro > p:last-child {
+  max-width: 42ch;
+  margin-top: 28px;
+  color: oklch(44% 0.04 252);
+}
+
+.rrhh-faq-list details {
+  border-bottom: 1px solid oklch(56% 0.08 246 / 0.16);
+}
+
+.rrhh-faq-list summary {
+  position: relative;
+  padding: 28px 52px 28px 0;
+  color: var(--rrhh-deep);
+  font-family: "Sora", "Manrope", sans-serif;
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rrhh-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.rrhh-faq-list summary::after {
+  content: "+";
+  position: absolute;
+  top: 26px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid oklch(56% 0.1 246 / 0.2);
+  border-radius: 50%;
+  color: var(--rrhh-blue);
+  font-family: "Manrope", sans-serif;
+}
+
+.rrhh-faq-list details[open] summary::after {
+  content: "−";
+}
+
+.rrhh-faq-list details p {
+  max-width: 62ch;
+  margin: -4px 0 30px;
+  color: oklch(44% 0.04 252);
+}
+
+.rrhh-final-cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(100px, 14vw, 190px) 0;
+  background: var(--rrhh-blue);
+  color: var(--rrhh-paper);
+}
+
+.rrhh-final-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, oklch(88% 0.08 246 / 0.2), transparent 26%),
+    linear-gradient(115deg, transparent 54%, oklch(24% 0.08 252 / 0.2));
+}
+
+.rrhh-final-orbit {
+  position: absolute;
+  right: -150px;
+  bottom: -280px;
+  width: 620px;
+  height: 620px;
+  border: 1px solid oklch(94% 0.03 246 / 0.22);
+  border-radius: 50%;
+}
+
+.rrhh-final-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.7fr;
+  gap: clamp(60px, 10vw, 150px);
+  align-items: end;
+}
+
+.rrhh-final-grid h2 {
+  max-width: 12ch;
+}
+
+.rrhh-final-action p {
+  max-width: 48ch;
+  margin: 0 0 30px;
+  color: oklch(95% 0.018 246 / 0.84);
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes rrhhPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.72; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 1060px) {
+  .rrhh-nav {
+    display: none;
+  }
+
+  .rrhh-hero-grid {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .rrhh-hero-copy {
+    max-width: 760px;
+  }
+
+  .rrhh-hero-copy h1 {
+    max-width: 11ch;
+  }
+
+  .rrhh-live-stage {
+    width: min(660px, 100%);
+  }
+
+  .rrhh-friction-grid,
+  .rrhh-story-grid,
+  .rrhh-self-grid,
+  .rrhh-faq-grid,
+  .rrhh-final-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rrhh-story-copy,
+  .rrhh-faq-intro {
+    position: static;
+  }
+
+  .rrhh-story-copy h2,
+  .rrhh-self-grid h2,
+  .rrhh-faq-intro h2 {
+    max-width: 14ch;
+  }
+
+  .rrhh-cycle-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 50px 30px;
+  }
+
+  .rrhh-cycle-rail::before {
+    display: none;
+  }
+
+  .rrhh-chapter {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .rrhh-chapter-copy {
+    max-width: 760px;
+  }
+
+  .rrhh-chapter-actions .rrhh-action-visual,
+  .rrhh-chapter-payroll .rrhh-payroll-visual {
+    order: 2;
+  }
+
+  .rrhh-chapter-attendance {
+    padding-inline: max(56px, calc((100vw - var(--max-width)) / 2));
+  }
+
+  .rrhh-evidence-stage {
+    min-height: 690px;
+  }
+
+  .rrhh-evidence-quote {
+    right: 4%;
+    top: 42%;
+  }
+}
+
+@media (max-width: 720px) {
+  .rrhh-page .container {
+    width: min(var(--max-width), 100% - 40px);
+  }
+
+  .rrhh-header .header-inner {
+    height: 70px;
+    padding: 8px 0;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .rrhh-header .header-cta {
+    min-height: 46px;
+    padding: 10px 16px;
+    font-size: 0.78rem;
+  }
+
+  .rrhh-header .brand {
+    padding: 8px 10px;
+  }
+
+  .rrhh-header .brand-logo {
+    height: 28px;
+  }
+
+  .rrhh-hero-grid {
+    gap: 50px;
+    padding-block: 74px 90px;
+  }
+
+  .rrhh-hero-copy h1 {
+    font-size: clamp(3.25rem, 16vw, 5rem);
+  }
+
+  .rrhh-hero-proof {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 18px;
+  }
+
+  .rrhh-hero-proof li::after {
+    display: none;
+  }
+
+  .rrhh-live-stage {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .rrhh-stage-focus {
+    padding: 40px 0 26px;
+  }
+
+  .rrhh-signal {
+    grid-template-columns: auto 1fr;
+  }
+
+  .rrhh-signal b {
+    display: none;
+  }
+
+  .rrhh-stage-footer {
+    flex-wrap: wrap;
+  }
+
+  .rrhh-friction-grid {
+    gap: 42px;
+  }
+
+  .rrhh-friction h2,
+  .rrhh-section-intro h2,
+  .rrhh-story-copy h2,
+  .rrhh-final-grid h2 {
+    max-width: none;
+  }
+
+  .rrhh-fragment-rail {
+    transform: translateX(-7vw) rotate(-2deg);
+  }
+
+  .rrhh-cycle-rail {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .rrhh-cycle-rail li {
+    padding: 0 0 0 44px;
+  }
+
+  .rrhh-cycle-rail li::before {
+    top: 3px;
+  }
+
+  .rrhh-story-sequence article {
+    grid-template-columns: 60px 1fr;
+    gap: 15px;
+  }
+
+  .rrhh-chapter {
+    gap: 52px;
+    padding-block: 90px;
+  }
+
+  .rrhh-chapter-number {
+    margin-bottom: 32px;
+  }
+
+  .rrhh-chapter-attendance {
+    padding-inline: 20px;
+  }
+
+  .rrhh-clock-flow {
+    flex-wrap: wrap;
+  }
+
+  .rrhh-action-visual {
+    min-height: 520px;
+    margin-inline: -10px;
+  }
+
+  .rrhh-action-node {
+    padding: 11px 13px;
+  }
+
+  .rrhh-action-node-main {
+    width: 150px;
+    height: 150px;
+  }
+
+  .rrhh-action-node-one {
+    left: 0;
+  }
+
+  .rrhh-action-node-two {
+    right: 0;
+  }
+
+  .rrhh-action-node-three {
+    right: 0;
+  }
+
+  .rrhh-action-node-four {
+    left: 0;
+  }
+
+  .rrhh-payroll-visual {
+    min-height: 470px;
+    margin-inline: -8px;
+  }
+
+  .rrhh-payroll-sheet {
+    width: 88%;
+    padding: 22px;
+  }
+
+  .rrhh-evidence-stage {
+    display: grid;
+    gap: 28px;
+    min-height: auto;
+  }
+
+  .rrhh-evidence-figure,
+  .rrhh-evidence-quote {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    transform: none;
+  }
+
+  .rrhh-evidence-quote {
+    padding: 24px;
+  }
+
+  .rrhh-final-action .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .rrhh-final-action .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .rrhh-header .header-cta {
+    min-height: 42px;
+    padding-inline: 12px;
+    font-size: 0.7rem;
+  }
+
+  .rrhh-header .brand-logo {
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rrhh-page *,
+  .rrhh-page *::before,
+  .rrhh-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
